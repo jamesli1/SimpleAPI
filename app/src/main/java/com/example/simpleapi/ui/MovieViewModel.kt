@@ -15,8 +15,8 @@ import javax.inject.Inject
 class MovieViewModel @Inject constructor(
     private val getMoviesUseCase: GetMoviesUseCase
 ) : ViewModel() {
-    private val _movieResponse = MutableStateFlow<UiState<MoviesResponse>>(UiState.Loading)
-    val movieResponse: StateFlow<UiState<MoviesResponse>> = _movieResponse.asStateFlow()
+    private val _movieResponse = MutableStateFlow<UiState>(UiState.Loading)
+    val movieResponse: StateFlow<UiState> = _movieResponse
 
     fun loadMovie() {
         viewModelScope.launch {

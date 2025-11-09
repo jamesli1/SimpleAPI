@@ -42,7 +42,7 @@ fun MovieListScreen(
         is UiState.Loading -> {}
         is UiState.Error -> {}
         is UiState.Success -> {
-            val movies = (movieResponse as UiState.Success<MoviesResponse>).data
+            val movies = (movieResponse as UiState.Success).movies
             LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),

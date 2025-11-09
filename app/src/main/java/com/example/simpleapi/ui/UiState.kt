@@ -1,7 +1,8 @@
 package com.example.simpleapi.ui
 
-sealed class UiState<out T : Any> {
-    data object Loading : UiState<Nothing>()
-    data class Success<out T : Any>(val data: T) : UiState<T>()
-    data class Error(val message: String?) : UiState<Nothing>()
+import com.example.moviesapp.data.model.MoviesResponse
+sealed class UiState {
+    data object Loading : UiState()
+    data class Success(val movies: MoviesResponse) : UiState()
+    data class Error(val message: String?) : UiState()
 }
