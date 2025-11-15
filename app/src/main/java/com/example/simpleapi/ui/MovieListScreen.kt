@@ -25,14 +25,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.example.moviesapp.data.model.MoviesResponse
 import com.example.simpleapi.data.model.Movie
 
 @Composable
 fun MovieListScreen(
-    modifier: Modifier = Modifier,
+    viewModel: MovieViewModel = hiltViewModel()
 ) {
-    val viewModel: MovieViewModel = hiltViewModel()
     val movieResponse by viewModel.movieResponse.collectAsState()
     val listState = rememberLazyListState()
     LaunchedEffect(Unit) {
@@ -68,7 +66,7 @@ fun MovieCard(
     ) {
         AsyncImage(
             model = ImageRequest.Builder(LocalContext.current)
-                .data("https://image.tmdb.org/t/p/w500${movie.poster_path}")
+                .data("https://image.tmdb.org/t/p/w500${movie.posterPath}")
                 .crossfade(800)
                 .build(),
             contentDescription = null,
